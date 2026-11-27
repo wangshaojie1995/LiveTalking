@@ -1,93 +1,267 @@
-Real time interactive streaming digital human， realize audio video synchronous dialogue. It can basically achieve commercial effects.  
-实时交互流式数字人，实现音视频同步对话。基本可以达到商用效果
+<p align="center">
+    <img src="./assets/LiveTalking-logo.png" align="middle" width="600"/>
+</p>
 
-[ernerf效果](https://www.bilibili.com/video/BV1PM4m1y7Q2/)  [musetalk效果](https://www.bilibili.com/video/BV1gm421N7vQ/)  [wav2lip效果](https://www.bilibili.com/video/BV1Bw4m1e74P/)
+中文版 ｜ [English](./README-EN.md)
 
-## 为避免与3d数字人混淆，原项目metahuman-stream改名为livetalking，原有链接地址继续可用
 
-## News
-- 2024.12.8 完善多并发，显存不随并发数增加
-- 2024.12.21 添加wav2lip、musetalk模型预热，解决第一次推理卡顿问题。感谢@heimaojinzhangyz
-- 2024.12.28 添加数字人模型Ultralight-Digital-Human。 感谢@lijihua2017
-- 2025.1.26 添加wav2lip384模型 感谢@不蠢不蠢
+<p align="center">
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202-dfd.svg"></a>
+    <a href="https://github.com/lipku/LiveTalking/releases"><img src="https://img.shields.io/github/v/release/lipku/LiveTalking?color=ffa"></a>
+    <a href=""><img src="https://img.shields.io/badge/python-3.10+-aff.svg"></a>
+    <a href=""><img src="https://img.shields.io/badge/os-linux%2C%20win%2C%20mac-pink.svg"></a>
+    <a href="https://github.com/lipku/LiveTalking/graphs/contributors"><img src="https://img.shields.io/github/contributors/lipku/LiveTalking?color=c4f042&style=flat-square"></a>
+</p>
+<p align="center">
+<a href="https://trendshift.io/repositories/12565" target="_blank"><img src="https://trendshift.io/api/badge/repositories/12565" alt="lipku%2FLiveTalking | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+</p>
+
+
+实时交互流式数字人引擎，实现音视频同步对话，已在业内获得广泛商用
+
+**效果演示**: [wav2lip](https://www.bilibili.com/video/BV1scwBeyELA/) | [ernerf](https://www.bilibili.com/video/BV1G1421z73r/) | [musetalk](https://www.bilibili.com/video/BV1bUwezvEnG/)
+
+国内镜像: [Gitee](https://gitee.com/lipku/LiveTalking) | [GitCode](https://gitcode.com/lipku/LiveTalking)
+
+
+## ❤️赞助商
+
+> [想出现在这里？](mailto:lipku@foxmail.com)
+
+<details open>
+<summary>点击折叠</summary>
+
+<table>
+<tr>
+<td width="180"><a href="https://www.packyapi.ai/register?aff=4gqz"><img src="assets/partner/packycode.png" alt="PackyCode" width="150"></a></td>
+<td>PackyCode 是一家稳定、高效的 API 中转服务商，一句话接入主流大模型。新用户首充立享折扣 + $1免费体验额度，多分组折扣低至 2 折起，提供专属Codex/Claude Code高速通道，点此<a href="https://www.packyapi.ai/register?aff=4gqz">链接</a>注册</td>
+</tr>
+<tr>
+<td width="180"><a href="https://go.apimart.ai/tw-livetalking"><img src="assets/partner/apimart.png" alt="APIMart" width="150"></a></td>
+<td>APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，点此<a href="https://go.apimart.ai/tw-livetalking">链接</a>注册</td>
+</tr>
+</table>
+
+</details>
+
+---
 
 ## Features
 1. 支持多种数字人模型: ernerf、musetalk、wav2lip、Ultralight-Digital-Human
 2. 支持声音克隆
 3. 支持数字人说话被打断
 4. 支持全身视频拼接
-5. 支持rtmp和webrtc
-6. 支持视频编排：不说话时播放自定义视频
+5. 支持 WebRTC、RTMP、虚拟摄像头输出
+6. 支持动作编排：不说话时播放自定义视频
 7. 支持多并发
-
-## 1. Installation
-
-Tested on Ubuntu 20.04, Python3.10, Pytorch 1.12 and CUDA 11.3
-
-### 1.1 Install dependency
-
-```bash
-conda create -n nerfstream python=3.10
-conda activate nerfstream
-#如果cuda版本不为11.3(运行nvidia-smi确认版本)，根据<https://pytorch.org/get-started/previous-versions/>安装对应版本的pytorch 
-conda install pytorch==1.12.1 torchvision==0.13.1 cudatoolkit=11.3 -c pytorch
-pip install -r requirements.txt
-#如果不训练ernerf模型，不需要安装下面的库
-pip install "git+https://github.com/facebookresearch/pytorch3d.git"
-pip install tensorflow-gpu==2.8.0
-pip install --upgrade "protobuf<=3.20.1"
-``` 
-安装常见问题[FAQ](https://livetalking-doc.readthedocs.io/en/latest/faq.html)  
-linux cuda环境搭建可以参考这篇文章 https://zhuanlan.zhihu.com/p/674972886
-
-
-## 2. Quick Start
-- 下载模型  
-百度云盘<https://pan.baidu.com/s/1yOsQ06-RIDTJd3HFCw4wtA> 密码: ltua  
-GoogleDriver <https://drive.google.com/drive/folders/1FOC_MD6wdogyyX_7V1d4NDIO7P9NlSAJ?usp=sharing>  
-将wav2lip384.pth拷到本项目的models下, 重命名为wav2lip.pth;  
-将wav2lip384_avatar1.tar.gz解压后整个文件夹拷到本项目的data/avatars下
-- 运行  
-python app.py --transport webrtc --model wav2lip --avatar_id wav2lip384_avatar1  
-用浏览器打开http://serverip:8010/webrtcapi.html , 在文本框输入任意文字，提交。数字人播报该段文字
-
-<font color=red>服务端需要开放端口 tcp:8010; udp:1-65536 </font>
-
-如果访问不了huggingface，在运行前
-```
-export HF_ENDPOINT=https://hf-mirror.com
-``` 
-
-
-## 3. More Usage
-使用说明: <https://livetalking-doc.readthedocs.io/>
-  
-## 4. Docker Run  
-不需要前面的安装，直接运行。
-```
-docker run --gpus all -it --network=host --rm registry.cn-beijing.aliyuncs.com/codewithgpu2/lipku-metahuman-stream:vjo1Y6NJ3N
-```
-代码在/root/metahuman-stream，先git pull拉一下最新代码，然后执行命令同第2、3步 
-
-提供如下镜像
-- autodl镜像: <https://www.codewithgpu.com/i/lipku/metahuman-stream/base>   
-[autodl教程](https://livetalking-doc.readthedocs.io/en/latest/autodl/README.html)
-- ucloud镜像: <https://www.compshare.cn/images-detail?ImageID=compshareImage-16ktl2kxwjef&ImageType=Community&referral_code=3XW3852OBmnD089hMMrtuU&ytag=lipku_github>  
-可以开放任意端口，不需要另外部署srs服务.  
-[ucloud教程](https://livetalking-doc.readthedocs.io/en/latest/ucloud/ucloud.html) 
-
-
-## 5. TODO
-- [x] 添加chatgpt实现数字人对话
-- [x] 声音克隆
-- [x] 数字人静音时用一段视频代替
-- [x] MuseTalk
-- [x] Wav2Lip
-- [x] Ultralight-Digital-Human
+8. 支持自定义数字人形象
+9. 提供前端API接口对接
 
 ---
-如果本项目对你有帮助，帮忙点个star。也欢迎感兴趣的朋友一起来完善该项目.
-* 知识星球: https://t.zsxq.com/7NMyO 沉淀高质量常见问题、最佳实践经验、问题解答  
-* 微信公众号：数字人技术  
-![](https://mmbiz.qpic.cn/sz_mmbiz_jpg/l3ZibgueFiaeyfaiaLZGuMGQXnhLWxibpJUS2gfs8Dje6JuMY8zu2tVyU9n8Zx1yaNncvKHBMibX0ocehoITy5qQEZg/640?wxfrom=12&tp=wxpic&usePicPrefetch=1&wx_fmt=jpeg&amp;from=appmsg)  
 
+## 使用场景
+
+LiveTalking 基于实时流式数字人技术，通过文本或语音驱动虚拟形象说话，结合 LLM 实现智能对话。适用于以下场景：
+
+| 场景 | 说明 |
+|------|------|
+| **虚拟主播/直播带货[LiveStream](https://github.com/lipku/livestream)** | 24 小时无人直播，通过 LLM 自动生成带货话术，配合动作编排实现自然表现  |
+| **AI 数字人客服** | 接入企业知识库，用户语音提问，数字人实时回答，支持打断重说 |
+| **在线教育/培训** | 教师数字分身录制课程，或通过 API 驱动数字人讲师实时授课 |
+| **智能语音助手** | 结合智能音箱或 APP，调用 `/human` 接口驱动数字人进行语音对话交互 |
+| **大屏讲解** | 数字人讲解员在展厅大屏、活动现场等场景进行内容讲解和互动 |
+| **短视频批量制作** | 通过 API 批量提交文案生成数字人出镜视频，无需真人拍摄，调用 `/human` + `/record` 接口 |
+
+**核心流程**：用户输入文字/音频 → LLM 生成回复（可选）→ TTS 合成语音 → 数字人实时口型同步 → 音视频推流输出
+
+---
+
+## 1. 安装
+
+已在 Ubuntu 22.04、Python 3.12、PyTorch 2.9.1、CUDA 12.8 测试通过。
+
+### 1.1 安装依赖
+
+```bash
+git clone https://github.com/lipku/LiveTalking.git 
+conda create -n livetalking python=3.12
+conda activate livetalking
+# 如果 CUDA 版本不为 12.8 (运行 nvidia-smi 确认)，请根据 PyTorch 官网(https://pytorch.org/get-started/previous-versions)安装对应版本
+pip install torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+cd LiveTalking
+pip install -r requirements.txt
+```
+
+安装常见问题：[FAQ](https://doc.livetalking.ai/docs/faq/)
+
+Linux CUDA 环境搭建参考: <https://zhuanlan.zhihu.com/p/674972886>
+
+---
+
+## 2. 快速开始
+
+### 2.1 下载模型
+
+| 网盘 | 地址 |
+|------|------|
+| 夸克云盘 | <https://pan.quark.cn/s/83a750323ef0> |
+| Google Drive | <https://drive.google.com/drive/folders/1FOC_MD6wdogyyX_7V1d4NDIO7P9NlSAJ?usp=sharing> |
+
+1. 将 `wav2lip256.pth` 拷贝到项目的 `models/` 目录下，重命名为 `wav2lip.pth`
+2. 将 `wav2lip256_avatar1.tar.gz` 解压后整个文件夹拷贝到 `data/avatars/` 目录下
+
+### 2.2 启动服务
+
+```bash
+python app.py --transport webrtc --model wav2lip --avatar_id wav2lip256_avatar1
+```
+
+
+>  **注意**: 服务端需开放端口 TCP:8010, UDP:1-65536  
+
+
+### 2.3 客户端接入
+
+| 方式 | 说明 |
+|------|------|
+| 浏览器 | 打开 `http://serverip:8010/index.html`，点击"开始连接"播放数字人视频，在文本框输入文字提交即可 |
+| API 调用 | 参考 [API 文档](docs/api.md) 通过 HTTP 接口驱动 |
+| 桌面客户端 | 下载地址: <https://pan.quark.cn/s/d7192d8ac19b> |
+
+### 2.4 Web 页面
+
+| 页面 | 地址 | 说明 |
+|------|------|------|
+| 首页 | `/index.html` | WebRTC 连接 + 文本/音频驱动 + 录制控制 |
+| Avatar 生成 | `/avatar.html` | 上传视频自动生成数字人形象 |
+| 管理后台 | `/admin.html` | 实时监控会话状态与全局配置 |
+
+<img src="./assets/index.jpg" align="middle"/>
+
+### 2.5 快速体验
+
+1. 使用在线镜像创建实例即可运行:
+[UCloud 镜像](https://www.compshare.cn/images/4458094e-a43d-45fe-9b57-de79253befe4?referral_code=3XW3852OBmnD089hMMrtuU&ytag=GPU_GitHub_livetalking)  
+
+2. Windows整合包  <https://pan.quark.cn/s/a040bf5cb065>  
+3. 商用版体验地址 <https://www.livetalking.top>
+
+### 2.6 使用说明  
+<https://doc.livetalking.ai>
+
+---
+
+## 3. 系统架构
+
+### 数据流图
+
+<img src="./assets/dataflow.png" align="middle" />
+
+
+### 各层说明
+
+**API 层**
+- `/human`: 接收文本，支持 echo（直接复读）和 chat（LLM 对话）模式
+- `/humanaudio`: 接收音频文件直接播放
+- 每个连接分配唯一 `sessionid`，支持多用户并发
+
+**逻辑层**
+- **LLM 引擎**: 对接 Qwen 等大模型生成对话回复 
+- **TTS 引擎**: 模块化设计，支持 EdgeTTS、GPT-SoVITS、CosyVoice、腾讯云等多种方案
+- **特征提取**: 同步提取音频的声学特征（如 Mel 频谱），用于口型推理
+
+**渲染层**
+- **模型推理**: 使用深度学习模型 (Wav2Lip, MuseTalk 等) 根据音频特征生成口型画面
+- **后处理**: 将生成的口型区域平滑贴回原始高清视频
+
+**推流层**
+- **WebRTC**: 低延迟浏览器端推流
+- **RTMP**: 标准直播协议，支持推流到 B站/YouTube 等平台
+- **虚拟摄像头**: 输出为系统摄像头设备
+
+**插件系统**
+- 基于 [registry.py](registry.py) 的去中心化注册机制，开发者可自行扩展 TTS、Avatar、Output 模块
+
+---
+
+## 4. API 接口
+
+| 文档 | 说明 |
+|------|------|
+| [docs/api.md](docs/api.md) | 通用业务 API — WebRTC、文本/音频驱动、录制、动作编排 |
+| [docs/avatar_api.md](docs/avatar_api.md) | Avatar 生成 API — 创建任务、查询进度、删除任务 |
+| [docs/admin_api.md](docs/admin_api.md) | Admin 管理 API — 全局配置、会话监控、强制停止 |
+
+---
+
+## 5. Docker 运行
+
+镜像说明:
+- **AutoDL**: [镜像](https://www.codewithgpu.com/i/lipku/livetalking/base)  
+- **UCloud**: [镜像](https://www.compshare.cn/images/4458094e-a43d-45fe-9b57-de79253befe4?referral_code=3XW3852OBmnD089hMMrtuU&ytag=GPU_GitHub_livetalking) — 支持开放任意端口 
+
+
+---
+
+## 6. 性能指标
+
+- 每路视频压缩消耗 CPU，分辨率越高 CPU 消耗越大；每路口型推理消耗 GPU
+- 不说话时并发数取决于 CPU，同时说话并发数取决于 GPU
+- 后端日志 `inferfps` = GPU 推理帧率, `finalfps` = 最终推流帧率，两者均需 >=25 才算实时
+
+### 实时推理性能
+
+| 模型 | 显卡 | FPS |
+|:------|:------|:----|
+| wav2lip256 | RTX 3060 | 60 |
+| wav2lip256 | RTX 3080Ti | 120 |
+| musetalk | RTX 3080Ti | 42 |
+| musetalk | RTX 3090 | 45 |
+| musetalk | RTX 4090 | 72 |
+
+- wav2lip256 推荐 RTX 3060 及以上
+- musetalk 推荐 RTX 3080Ti 及以上
+
+---
+
+## 7. 商用版
+|维度|开源版 |商用版 |
+|---|---|---|
+|定位|开源社区版，Apache 2\.0 |商用付费版，面向需要高性能、可运营交付的客户|
+|核心目标|快速体验、二次开发、学习研究|开箱即用的商业交付：性能加速、自适应动作、实时语音互动|
+|技术栈|wav2lip / musetalk / ultralight 三款模型|在开源版基础上新增 wav2lipls 及全套增强能力|  
+
+更多详情 <https://doc.livetalking.ai/docs/service/>  
+
+---
+
+## 8. 声明
+
+基于本项目开发并发布在B站、视频号、抖音等平台上的视频需带上 LiveTalking 水印和标识。
+
+---
+## 引用
+
+如果本项目对您有帮助，期待您能给一个 Star⭐和引用
+
+```
+@software{livetalking,
+  author = {Hengzhong Li},
+  title = {LiveTalking: Real-Time Interactive Streaming Digital Human Framework},
+  year = {2025},
+  publisher = {GitHub},
+  url = {https://github.com/lipku/livetalking}
+}
+```
+
+---
+
+| 社区 | 链接 |
+|------|------|
+| 知识星球 | <https://t.zsxq.com/7NMyO> |
+| 微信 | wxwubug (加群请备注) |
+| X | <https://x.com/livetalking_ai> |
+| Telegram | <https://t.me/livetalking> |
+
+
+<img src="./assets/qrcode-wechat.jpg" align="middle" />
